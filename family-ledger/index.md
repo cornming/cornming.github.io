@@ -4,6 +4,7 @@ title: 米家帳本
 description: 米家帳本是一個家人自用的 Android 記帳 App：資料端對端加密後存在自己的 Google 雲端硬碟，全家共用一本帳。
 kofi: false
 sitemap: false
+permalink: /family-ledger/
 ---
 
 米家帳本是我替自己家裡寫的 Android 記帳 App，只給家人使用，沒有在商店上架。

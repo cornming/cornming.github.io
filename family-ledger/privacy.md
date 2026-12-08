@@ -4,6 +4,7 @@ title: 米家帳本隱私權政策
 description: 米家帳本（Android 記帳 App）會收集哪些資料、存在哪裡、送給誰。
 kofi: false
 sitemap: false
+permalink: /family-ledger/privacy.html
 ---
 
 最後更新：2026 年 12 月 8 日
