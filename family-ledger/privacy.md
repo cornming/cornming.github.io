@@ -7,7 +7,7 @@ sitemap: false
 permalink: /family-ledger/privacy.html
 ---
 
-最後更新：2026 年 12 月 8 日（改為全家共用專用帳號）
+最後更新：2026 年 12 月 8 日（加入 App 內更新）
 
 米家帳本是家人自用的 Android 記帳 App。這份政策說明 App 處理哪些資料、存在哪裡，以及什麼時候會送出手機。
 
@@ -42,6 +42,10 @@ AI 功能預設不啟用。你在設定頁填入**自己的** Gemini API 或 Azu
 ## 匯率
 
 記外幣帳時，App 會向 Frankfurter（api.frankfurter.dev）查詢每日參考匯率，查不到時改用 jsDelivr 上的 currency-api。查詢只包含幣別代碼和日期，不含任何帳目資料。
+
+## App 更新
+
+App 不在商店上架，安裝檔放在 GitHub（[github.com/cornming/family-ledger-releases](https://github.com/cornming/family-ledger-releases)）。App 每次開啟、以及背景每天一次，會向 GitHub 查詢最新版本；有新版時會詢問你，同意後才從 GitHub 下載安裝檔。這些連線只取得版本資訊和安裝檔，不送出任何帳目或帳號資料；GitHub 會像一般網站一樣看到手機的 IP 位址，依 GitHub 的隱私權聲明處理。新版本通知只在手機上產生，需要你允許通知權限。
 
 ## 刪除資料
 
