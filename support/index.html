@@ -1,0 +1,132 @@
+---
+layout: default
+title: 請我喝杯咖啡
+description: 喜歡 cornming 做的免費工具或開源專案嗎？台灣讀者可透過 Portaly 刷卡支持，海外讀者可透過 Ko-fi（PayPal）贊助。
+support: false
+---
+{%- assign has_portaly = false -%}
+{%- if site.portaly_url and site.portaly_url != '' -%}{%- assign has_portaly = true -%}{%- endif -%}
+{%- assign has_kofi = false -%}
+{%- if site.kofi and site.kofi != '' -%}{%- assign has_kofi = true -%}{%- endif -%}
+{%- assign kofi_url = 'https://ko-fi.com/' | append: site.kofi -%}
+<section class="support-hero">
+  <div class="container support-hero-inner">
+    <img class="avatar" src="{% include avatar-url.html size=256 %}" alt="{{ site.author.name }} 的頭像" width="96" height="96">
+    <div>
+      <p class="eyebrow">{{ site.author.location }} · GitHub @{{ site.author.github }}</p>
+      <h1>請 {{ site.author.name }} 喝杯咖啡</h1>
+      <p class="lead">Buy {{ site.author.name }} a coffee · 所有作品皆免費開放，能幫上你的忙就很開心了。</p>
+      <a class="back" href="{{ '/#projects' | relative_url }}">← 回到作品列表</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container support-grid">
+    <article class="support-card support-about">
+      <h2>關於這些作品</h2>
+      <p>我是 {{ site.author.name }}，在台灣的物流產業當軟體工程師。平常喜歡把日常遇到的小問題，跟 AI 一起動手做成免費、開源的小工具：Android App、網頁工具、Chrome 擴充功能、Obsidian 外掛與 Windows 桌面小工具，每一件都沒有廣告或付費牆。</p>
+      <p>「請我喝杯咖啡」只是一個輕鬆的比喻，不是真正的咖啡。如果這裡的某個作品曾替你省下一點時間，你的支持會成為我下班後繼續開發、修 bug 與維護文件的動力。</p>
+
+      <hr class="support-divider">
+
+      <div class="support-en" lang="en">
+        <p>Hi, I'm {{ site.author.name }} — a software engineer based in Taiwan building free, open-source utilities alongside AI: Android apps, web tools, Chrome extensions, Obsidian plugins, and Windows desktop widgets.</p>
+        <p>Every project here is free with no ads or paywalls. If any of my work has saved you time, buying me a coffee would make my day! International supporters can use Ko-fi (PayPal) on the right.</p>
+      </div>
+
+      <p class="support-about-link">
+        <a class="more" href="{{ '/#projects' | relative_url }}">瀏覽全部 {{ site.data.projects.size }} 件作品 →</a>
+      </p>
+    </article>
+
+    <aside class="support-card support-card-primary" aria-labelledby="support-action-title">
+      <div class="support-card-head">
+        <span class="support-card-icon">{% include kofi-icon.html %}</span>
+        <div>
+          <h2 id="support-action-title">請我喝一杯咖啡</h2>
+          <p class="muted">「請喝咖啡」是個輕鬆的比喻，每一份心意都會變成繼續寫小工具的動力。</p>
+        </div>
+      </div>
+
+      {%- if has_portaly %}
+      <div class="support-method support-method-primary">
+        <div class="support-method-head">
+          <h3>台灣讀者：Portaly 贊助</h3>
+          <span class="support-badge">推薦・台灣可用</span>
+        </div>
+        <p>支援 Visa／Master／JCB 信用卡付款、免註冊帳號，可選擇單筆或每月定額、留下鼓勵訊息，並由平台自動開立電子發票。</p>
+        <ul class="support-cups" aria-label="Portaly 參考金額">
+          <li>☕ 1 杯 NT$100</li>
+          <li>☕×2 NT$200</li>
+          <li>☕×5 NT$500</li>
+          <li>自訂金額</li>
+        </ul>
+        <p class="support-cups-note muted">實際金額與方案可在 Portaly 頁面自由選擇。</p>
+        <a class="btn btn-primary support-btn" href="{{ site.portaly_url }}" target="_blank" rel="noopener noreferrer">
+          {% include kofi-icon.html %}<span>前往 Portaly 請我喝杯咖啡</span><span class="sr-only">（另開新分頁）</span>
+        </a>
+      </div>
+      {%- endif %}
+
+      {%- if has_kofi %}
+      <div class="support-method">
+        <div class="support-method-head">
+          <h3>海外讀者：Ko-fi（PayPal）</h3>
+          <span class="support-badge support-badge-muted" lang="en">International</span>
+        </div>
+        <p>適合海外讀者以 PayPal 贊助（0% 平台抽成）。因 PayPal 規定台灣帳號無法付款給台灣帳號，台灣讀者請直接使用上方 Portaly。<span class="support-en-note" lang="en">For international supporters via PayPal.</span></p>
+        <a class="btn support-btn" href="{{ kofi_url }}" target="_blank" rel="noopener noreferrer">
+          <span lang="en">Support via Ko-fi (PayPal)</span><span class="sr-only">（另開新分頁）</span>
+        </a>
+      </div>
+      {%- endif %}
+
+      {%- if has_portaly == false and has_kofi == false %}
+      <div class="support-method">
+        <p>目前尚未開啟線上贊助管道，歡迎先到 GitHub 看看我的作品。</p>
+      </div>
+      {%- endif %}
+
+      <p class="support-free">
+        不贊助也完全沒關係！到 <a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only">（另開新分頁）</span></a> 幫喜歡的作品按顆 Star、回報使用心得或分享給需要的朋友，對我來說一樣是很大的鼓勵。
+      </p>
+    </aside>
+  </div>
+</section>
+
+{%- if site.data.supporters and site.data.supporters.size > 0 %}
+<section class="section section-alt" aria-labelledby="supporters-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="supporters-title">感謝近期支持者（{{ site.data.supporters.size }}）</h2>
+    </div>
+    <ul class="supporter-list">
+      {%- for s in site.data.supporters %}
+      <li class="supporter-card">
+        <div class="supporter-head">
+          {%- if s.url and s.url != '' %}
+          <a class="supporter-name" href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.name }}<span class="sr-only">（另開新分頁）</span></a>
+          {%- else %}
+          <span class="supporter-name">{{ s.name }}</span>
+          {%- endif %}
+          {%- if s.coffees and s.coffees > 0 %}
+          <span class="supporter-coffees">☕ 請了 {{ s.coffees }} 杯咖啡</span>
+          {%- endif %}
+        </div>
+        {%- if s.message and s.message != '' %}
+        <blockquote class="supporter-msg">{{ s.message }}</blockquote>
+        {%- endif %}
+        {%- if s.date or s.via %}
+        <p class="supporter-meta">
+          {%- if s.date %}{{ s.date }}{% endif %}
+          {%- if s.date and s.via %} · {% endif %}
+          {%- if s.via %}{{ s.via }}{% endif %}
+        </p>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}

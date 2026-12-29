@@ -23,14 +23,22 @@
   <main id="main">
     {{ content }}
   </main>
-  {%- comment -%} Ko-fi 帳號在 _config.yml 的 kofi 設定；某一頁不想顯示就在 front matter 加 kofi: false {%- endcomment -%}
-  {%- assign show_kofi = false -%}
-  {%- if site.kofi and site.kofi != '' and page.kofi != false -%}{%- assign show_kofi = true -%}{%- endif -%}
-  {%- if show_kofi %}
+  {%- comment -%} Portaly／Ko-fi 設定在 _config.yml；某一頁不想顯示就在 front matter 加 support: false（亦相容 kofi: false） {%- endcomment -%}
+  {%- assign has_portaly = false -%}
+  {%- if site.portaly_url and site.portaly_url != '' -%}{%- assign has_portaly = true -%}{%- endif -%}
+  {%- assign has_kofi = false -%}
+  {%- if site.kofi and site.kofi != '' -%}{%- assign has_kofi = true -%}{%- endif -%}
+  {%- assign show_support = false -%}
+  {%- if has_portaly or has_kofi -%}
+    {%- if page.kofi != false and page.support != false -%}
+      {%- assign show_support = true -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- if show_support %}
   {% include kofi-cta.html %}
   {%- endif -%}
   {%- include footer.html -%}
-  {%- if show_kofi %}
+  {%- if show_support %}
   {% include kofi-fab.html %}
   {%- endif %}
   <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
