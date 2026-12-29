@@ -10,7 +10,7 @@
   --brand-hover: #4338ca;
   --brand-ink: #ffffff;
   --brand-soft: #eef0ff;
-  /* 咖啡色調：只用在 Ko-fi 贊助區塊（延續主視覺漸層裡的琥珀色） */
+  /* 咖啡色調：用在贊助區塊與 /support/ 頁面（延續主視覺漸層裡的琥珀色） */
   --coffee: #b45309;
   --coffee-soft: #fdf1dc;
   --shadow: 0 1px 2px rgba(20, 20, 20, .04), 0 8px 24px rgba(20, 20, 20, .06);
@@ -360,8 +360,8 @@ h1, h2, h3 { line-height: 1.3; margin: 0; }
 .stats-table th:last-child, .stats-table td:last-child { text-align: right; }
 .stats-foot { font-size: .82rem; max-width: 70ch; margin: 20px 0 0; }
 
-/* ───────── Ko-fi 贊助（頁尾上方卡片＋右下角懸浮按鈕）─────────
-   帳號在 _config.yml 的 kofi 設定；顏色沿用 --brand 主色，咖啡杯用 --coffee 琥珀色點綴 */
+/* ───────── 贊助區塊（頁尾上方卡片＋右下角懸浮按鈕）─────────
+   Portaly／Ko-fi 設定在 _config.yml；顏色沿用 --brand 主色，咖啡杯用 --coffee 琥珀色點綴 */
 .kofi-icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 .kofi-icon .kofi-heart { fill: currentColor; stroke: none; }
 .kofi-icon .kofi-steam { transform-origin: 50% 100%; transform-box: fill-box; }
@@ -428,11 +428,124 @@ h1, h2, h3 { line-height: 1.3; margin: 0; }
   }
 }
 
+/* ───────── 贊助專屬頁（/support/）───────── */
+.support-hero {
+  padding: 40px 0 32px;
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(60% 90% at 88% 0%, color-mix(in srgb, var(--coffee) 14%, transparent), transparent 70%),
+    radial-gradient(50% 80% at 10% 100%, color-mix(in srgb, var(--brand) 10%, transparent), transparent 70%);
+}
+.support-hero-inner { display: grid; gap: 20px; align-items: center; }
+.support-hero h1 { font-size: clamp(1.7rem, 4.5vw, 2.35rem); letter-spacing: -.01em; }
+.support-hero .lead { margin: 8px 0 14px; }
+.support-hero .avatar { width: 80px; height: 80px; }
+@media (min-width: 720px) {
+  .support-hero { padding: 56px 0 40px; }
+  .support-hero-inner { grid-template-columns: auto 1fr; gap: 28px; }
+  .support-hero .avatar { width: 96px; height: 96px; }
+}
+
+.support-grid { display: grid; gap: 24px; align-items: start; }
+@media (min-width: 860px) {
+  .support-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+}
+
+.support-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 24px 22px; min-width: 0;
+}
+@media (min-width: 640px) {
+  .support-card { padding: 28px; }
+}
+.support-card-primary {
+  background:
+    radial-gradient(80% 90% at 100% 0%, color-mix(in srgb, var(--coffee) 9%, transparent), transparent 65%),
+    var(--surface);
+}
+.support-card-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+.support-card-head h2 { font-size: 1.25rem; }
+.support-card-head p { margin: 4px 0 0; font-size: .92rem; }
+.support-card-icon {
+  display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%;
+  background: var(--coffee-soft); color: var(--coffee);
+}
+.support-card-icon .kofi-icon { width: 26px; height: 26px; }
+
+.support-about h2 { font-size: 1.3rem; margin-bottom: 14px; }
+.support-about p { margin: 0 0 14px; font-size: 1rem; }
+.support-divider { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
+.support-en { color: var(--muted); font-size: .95rem; }
+.support-about-link { margin: 20px 0 0; }
+
+.support-method {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.support-method + .support-method { margin-top: 14px; }
+.support-method-primary {
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--coffee) 45%, var(--border));
+}
+.support-method-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-bottom: 8px; }
+.support-method-head h3 { font-size: 1.05rem; }
+.support-method p { margin: 0 0 12px; font-size: .92rem; color: var(--muted); }
+.support-en-note { display: block; margin-top: 4px; font-size: .86rem; }
+
+.support-badge {
+  display: inline-block; padding: 2px 10px; border-radius: 999px;
+  background: var(--coffee-soft); color: var(--coffee);
+  font-size: .75rem; font-weight: 700; white-space: nowrap;
+}
+.support-badge-muted { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+
+.support-cups { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 12px 0 6px; padding: 0; }
+.support-cups li {
+  padding: 4px 12px; border-radius: 999px;
+  background: var(--coffee-soft); color: var(--coffee);
+  border: 1px solid color-mix(in srgb, var(--coffee) 28%, transparent);
+  font-size: .85rem; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.support-method .support-cups-note { margin: 0 0 14px; font-size: .82rem; }
+.support-btn { width: 100%; min-height: 44px; }
+.support-btn:hover .kofi-steam, .support-btn:focus-visible .kofi-steam { animation: kofi-steam 1.2s ease-in-out infinite; }
+
+.support-free {
+  margin: 18px 0 0; padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--muted); font-size: .88rem;
+}
+
+.supporter-list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+.supporter-card {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 18px 20px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.supporter-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
+.supporter-name { font-weight: 700; color: var(--text); text-decoration: none; }
+a.supporter-name { color: var(--brand); text-decoration: underline; }
+a.supporter-name:hover { color: var(--brand-hover); }
+.supporter-coffees {
+  padding: 2px 8px; border-radius: 999px;
+  background: var(--coffee-soft); color: var(--coffee);
+  font-size: .78rem; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.supporter-msg { margin: 0; padding-left: 12px; border-left: 3px solid var(--coffee); color: var(--muted); font-size: .95rem; }
+.supporter-meta { margin: auto 0 0; color: var(--muted); font-size: .8rem; font-family: var(--mono); }
+
 @media (prefers-reduced-motion: reduce) {
   .kofi-fab, .kofi-fab.is-hidden, .kofi-fab-icon { transition: none; }
   .kofi-fab:hover, .kofi-fab.is-hidden, .kofi-fab:hover .kofi-fab-icon, .kofi-fab:focus-visible .kofi-fab-icon { transform: none; }
   .kofi-fab:hover .kofi-steam, .kofi-fab:focus-visible .kofi-steam,
-  .kofi-cta-btn:hover .kofi-steam, .kofi-cta-btn:focus-visible .kofi-steam { animation: none; }
+  .kofi-cta-btn:hover .kofi-steam, .kofi-cta-btn:focus-visible .kofi-steam,
+  .support-btn:hover .kofi-steam, .support-btn:focus-visible .kofi-steam { animation: none; }
 }
 @media print {
   .kofi-fab, .kofi-cta-wrap { display: none; }

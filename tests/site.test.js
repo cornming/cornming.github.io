@@ -108,7 +108,7 @@ ok('YAML 資料與作品封面圖檔一致且分類鍵存在', () => {
 });
 
 ok('開新分頁的連結都有 rel="noopener noreferrer"', () => {
-  const dirs = ['_includes', '_layouts', '.', 'stats', 'blog'];
+  const dirs = ['_includes', '_layouts', '.', 'stats', 'blog', 'support'];
   const files = dirs.flatMap((d) =>
     fs.readdirSync(path.join(root, d)).filter((f) => f.endsWith('.html')).map((f) => path.join(d, f))
   );
@@ -130,6 +130,26 @@ ok('Ko-fi 帳號只含網址允許的字元', () => {
 ok('Portaly 網址留空或是 https:// 開頭', () => {
   const url = execFileSync('ruby', ['-ryaml', '-e', 'print YAML.load_file("_config.yml")["portaly_url"].to_s'], { cwd: root, encoding: 'utf8' });
   assert.ok(url === '' || /^https:\/\/[^\s"<>]+$/.test(url), `_config.yml 的 portaly_url 要是 https:// 開頭的完整網址：${url}`);
+});
+
+ok('支持者感謝牆 _data/supporters.yml 格式正確', () => {
+  const rawJson = execFileSync(
+    'ruby',
+    ['-ryaml', '-rjson', '-e', 'puts JSON.generate(YAML.load_file("_data/supporters.yml"))'],
+    { cwd: root, encoding: 'utf8' }
+  );
+  const supporters = JSON.parse(rawJson);
+  assert.ok(Array.isArray(supporters), '_data/supporters.yml 必須是陣列');
+  for (const s of supporters) {
+    assert.ok(s && typeof s === 'object' && !Array.isArray(s), '每筆支持者資料必須是物件');
+    assert.ok(typeof s.name === 'string' && s.name.trim() !== '', '每筆支持者資料必須有非空的 name');
+    if (s.coffees !== undefined && s.coffees !== null) {
+      assert.ok(Number.isInteger(s.coffees) && s.coffees > 0, `${s.name} 的 coffees 必須是正整數`);
+    }
+    if (s.url !== undefined && s.url !== null && s.url !== '') {
+      assert.ok(typeof s.url === 'string' && /^https:\/\/[^\s"<>]+$/.test(s.url), `${s.name} 的 url 必須是 https:// 開頭的網址：${s.url}`);
+    }
+  }
 });
 
 console.log('\n全部 ' + passed + ' 項通過');

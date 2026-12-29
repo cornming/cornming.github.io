@@ -49,6 +49,16 @@
 
 CI 只做檢查、不負責部署，網站仍由 GitHub Pages 自動建置。
 
+## 贊助設定與支持者感謝牆
+
+贊助連結集中在 [`_config.yml`](_config.yml) 設定：
+- `portaly_url`：台灣讀者主力付款連結（預設為 `https://portaly.cc/cornming/support`，支援信用卡、免註冊、自動開立電子發票）。
+- `kofi`：海外讀者備援帳號（PayPal，填入 `https://ko-fi.com/` 後面的帳號名稱）。
+
+頁尾支持卡片與右下角懸浮咖啡杯按鈕會在其中任一欄位有填時顯示（單一頁面不想顯示可在 front matter 加 `support: false`，亦相容舊的 `kofi: false`），懸浮按鈕與導覽列的「支持」會連到站內的 [`/support/`](support/index.html) 專屬頁面。
+
+收到贊助且對方同意公開時，可在 [`_data/supporters.yml`](_data/supporters.yml) 加入紀錄（欄位說明與範例寫在檔案開頭）；維持空陣列 `[]` 時，`/support/` 不會顯示空的感謝牆。
+
 ## 修改個人資訊
 
 名稱、地區、頭像、網站說明都在 [`_config.yml`](_config.yml)；首頁的自我介紹在 [`index.html`](index.html) 最上面。
